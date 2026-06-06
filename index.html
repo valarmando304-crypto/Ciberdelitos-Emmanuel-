@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Integral de Ciberseguridad y Prevención de Ciberdelitos</title>
+    <style>
+        /* --- ESTILOS CSS AVANZADOS Y CORREGIDOS --- */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151f32;
+            --nav-bg: #090d16;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-color: #10b981; /* Verde Ciber */
+            --secondary-accent: #3b82f6; /* Azul Informático */
+            --warning-color: #f59e0b; /* Ámbar */
+            --danger-color: #ef4444; /* Rojo */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 30px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: var(--text-color);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header .badge {
+            display: inline-block;
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            border: 1px solid var(--accent-color);
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 10px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-color);
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        /* --- SECCIONES INFORMATIVAS --- */
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--secondary-accent);
+            margin-bottom: 25px;
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid-two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .info-box {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary-accent);
+            height: 100%;
+        }
+
+        .info-box h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Tabla de impacto */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #0f172a;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: var(--secondary-accent);
+            font-weight: 600;
+        }
+
+        tr {
+            border-bottom: 1px solid #1e293b;
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        /* --- GRID DE CIBERDELITOS (OPTIMIZADO PARA IMÁGENES) --- */
+        .cybercrime-list {
+            display: flex;
+            flex-direction: column;
+            gap: 45px;
+        }
+
+        .cybercrime-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: row;
+            align-items: stretch; /* Asegura que la sección de imagen y texto tengan la misma altura */
+            border: 1px solid #223147;
+            transition: all 0.3s ease;
+        }
+
+        .cybercrime-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.1);
+        }
+
+        /* AJUSTE FIJO PARA LA IMAGEN (CORRECCIÓN EN BASE A IMAGE_2A2024.PNG) */
+        .image-container {
+            width: 350px; /* Ancho fijo para evitar que el texto comprima la imagen */
+            min-width: 350px;
+            background-color: #090d16; /* Fondo oscuro por si la imagen tiene transparencias */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px; /* Espaciado interno para que no toque los bordes del recuadro */
+            border-right: 1px solid #223147;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Garantiza que la imagen completa se visualice sin recortarse */
+            border-radius: 6px;
+        }
+
+        .content-container {
+            flex: 1; /* Ocupa el espacio restante de la tarjeta de forma fluida */
+            padding: 35px;
+        }
+
+        .content-container h3 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .content-container p {
+            color: #e2e8f0;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .types-box {
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .types-box h4 {
+            font-size: 1.05rem;
+            color: var(--secondary-accent);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .types-box ul {
+            list-style-type: square;
+            margin-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .types-box ul li {
+            margin-bottom: 8px;
+        }
+
+        .types-box ul li strong {
+            color: #fff;
+        }
+
+        .danger-note {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* --- SECCIÓN PREVENCIÓN --- */
+        .prevention-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .prevention-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .prevention-card h3 {
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .prevention-card ol {
+            margin-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .prevention-card ol li {
+            margin-bottom: 10px;
+        }
+
+        .prevention-card ol li strong {
+            color: var(--text-color);
+        }
+
+        /* --- ACCIÓN Y DENUNCIA EN MÉXICO --- */
+        .action-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 2px dashed var(--warning-color);
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .action-box h3 {
+            color: var(--warning-color);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .action-steps {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            background-color: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .step-num {
+            background-color: var(--warning-color);
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 10px auto;
+        }
+
+        .mexico-channels-box {
+            background-color: #1e1b4b;
+            border: 1px solid var(--secondary-accent);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+        }
+
+        .mexico-channels-box h3 {
+            color: #fff;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary-accent);
+            padding-left: 10px;
+            text-align: left;
+        }
+
+        .mexico-channels-box p {
+            margin-bottom: 25px;
+            color: var(--text-color);
+            text-align: left;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .channel-card {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .channel-card h4 {
+            color: var(--secondary-accent);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .channel-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            background-color: var(--secondary-accent);
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-contact.green {
+            background-color: var(--accent-color);
+        }
+
+        .btn-contact.green:hover {
+            background-color: #059669;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            color: var(--text-muted);
+            border-top: 1px solid #1e293b;
+            font-size: 0.95rem;
+            background-color: var(--nav-bg);
+        }
+
+        /* Responsividad adaptada para imágenes */
+        @media (max-width: 992px) {
+            .cybercrime-card {
+                flex-direction: column;
+            }
+            .image-container {
+                width: 100%;
+                min-width: 100%;
+                height: 280px; /* Tamaño de cabecera en móvil */
+                border-right: none;
+                border-bottom: 1px solid #223147;
+                padding: 10px;
+            }
+            .grid-two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+            nav a {
+                margin: 0;
+                font-size: 0.8rem;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">SEGURIDAD DIGITAL INTERNACIONAL</div>
+        <h1>Portal General de Ciberseguridad</h1>
+        <p>Una enciclopedia digital exhaustiva para comprender las amenazas de la red, proteger los entornos familiares y saber cómo reaccionar legal y técnicamente.</p>
+    </header>
+
+    <nav>
+        <a href="#contexto">Contexto Global</a>
+        <a href="#delitos">Ciberdelitos (Video)</a>
+        <a href="#prevencion">Prevención Activa</a>
+        <a href="#denuncia">¿Cómo Actuar y Denunciar?</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- SECCIÓN 1: CONTEXTO, CONCEPTOS Y ENTORNO LEGAL -->
+        <section id="contexto">
+            <h2 class="section-title">1. Introducción al Escenario de la Ciberdelincuencia</h2>
+            
+            <div class="grid-two-columns">
+                <div class="info-box">
+                    <h3>¿Qué es el Ciberdelito?</h3>
+                    <p>El delito cibernético abarca cualquier actividad delictiva en la que una computadora, red o dispositivo de red actúa como el instrumento, el objetivo o el lugar del crimen. A diferencia de la delincuencia tradicional, no conoce fronteras geográficas, puede ejecutarse de forma masiva y automatizada en milisegundos, y otorga un alto grado de anonimato a los agresores.</p>
+                    <p>Hoy en día se categorizan en dos grandes grupos: <strong>Delitos informáticos puros</strong> (ataques contra infraestructuras de computación, como inyectar un virus) y <strong>Delitos comunes cometidos por medios electrónicos</strong> (como usar Facebook para extorsionar o acosar a alguien).</p>
+                </div>
+
+                <div class="info-box" style="border-left-color: var(--accent-color);">
+                    <h3>Marco Legal y Persecución</h3>
+                    <p>A nivel internacional, el estándar de oro legal es el <strong>Convenio de Budapest</strong>, un tratado internacional diseñado para armonizar las leyes nacionales contra los ciberdelitos, mejorar las técnicas de investigación de la policía informática y fomentar la cooperación internacional inmediata entre naciones.</p>
+                    <p>Sin embargo, la persecución penal de estos delitos enfrenta desafíos titánicos, tales como la volatilidad de la evidencia digital (que puede ser borrada en segundos) y las diferencias legislativas entre países.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 10px; color:#fff;">Impacto Estimado por Tipología</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">A nivel estadístico e institucional, los ciberdelitos afectan de manera diferencial a la población mundial:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Grupo de Vulnerabilidad</th>
+                        <th>Ciberdelitos Predominantes</th>
+                        <th>Impacto Principal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Menores de Edad (Niños y Adolescentes)</strong></td>
+                        <td>Ciberacoso, Grooming, Sexting peligroso, Pornografía Infantil.</td>
+                        <td>Severo daño psicológico, trauma emocional, pérdida de privacidad y destrucción de la identidad digital en desarrollo.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Adultos y Profesionales</strong></td>
+                        <td>Phishing, Robo de Información, Estafas financieras, Malware.</td>
+                        <td>Pérdida de ahorros, quiebra económica, robo de identidad legal y filtración de secretos laborales.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Organizaciones e Instituciones</strong></td>
+                        <td>Ransomware masivo, Zoombombing corporativo, Sabotaje.</td>
+                        <td>Paralización operativa del negocio, pérdidas millonarias y demandas por vulneración de datos de clientes.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        <!-- SECCIÓN 2: LOS CIBERDELITOS (BASADO EN EL VIDEO) -->
+        <section id="delitos">
+            <h2 class="section-title">2. Los 8 Ciberdelitos Clave analizados en detalle</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">A continuación se desglosan en profundidad las amenazas específicas detalladas en el material audiovisual instructivo, identificando sus tipos y afectaciones particulares:</p>
+
+            <div class="cybercrime-list">
+
+                <!-- 1. CIBERACOSO -->
+                <article class="cybercrime-card" id="ciberacoso">
+                    <div class="image-container">
+                        <img src="1.jpg" alt="Impacto del Ciberacoso">
+                    </div>
+                    <div class="content-container">
+                        <h3>1. Ciberacoso (Ciberbullying)</h3>
+                        <p>Consiste en el despliegue de una conducta hostil, agresiva, sistemática y deliberada por parte de un individuo o un grupo hacia una víctima elegida, utilizando entornos interactivos de internet. Este acoso no se detiene al llegar a casa, ya que persigue al afectado en sus dispositivos móviles las 24 horas del día.</p>
+                        
+                        <div class="types-box">
+                            <h4>Tipos y Variantes Comunes:</h4>
+                            <ul>
+                                <li><strong>Humillaciones e insultos:</strong> Mensajes denigrantes reiterados en perfiles públicos.</li>
+                                <li><strong>Amenazas y chantajes directos:</strong> Mensajes con promesas explícitas de violencia o marginación.</li>
+                                <li><strong>Montaje de historias inventadas:</strong> Difusión de rumores falsos o calumnias para destruir el entorno social del menor.</li>
+                                <li><strong>Exposición con imágenes de carácter sexual:</strong> Alteración de fotos reales mediante edición digital para ridiculizar a la víctima.</li>
+                            </ul>
+                        </div>
+                        <div class="danger-note">El ciberacoso puede destruir la autoestima y derivar en profundas depresiones clínicas o, tristemente, en el suicidio del menor.</div>
+                    </div>
+                </article>
+
+                <!-- 2. GROOMING -->
+                <article class="cybercrime-card" id="grooming">
+                    <div class="image-container">
+                        <img src="2.jpg" alt="Manipulación digital en Grooming">
+                    </div>
+                    <div class="content-container">
+                        <h3>2. Grooming</h3>
+                        <p>El grooming es un proceso delictivo sofisticado en el cual un adulto utiliza las tecnologías de la información (chats de videojuegos, redes sociales o foros) para ganarse meticulosamente la confianza de un niño, niña o adolescente, simulando empatía, amistad u ocultándose tras una identidad falsa menor de edad.</p>
+                        
+                        <div class="types-box">
+                            <h4>Fases y Tipos de Objetivos:</h4>
+                            <ul>
+                                <li><strong>Fase de Conexión Emocional:</strong> El atacante escucha al menor, le hace regalos virtuales y lo aleja psicológicamente de la supervisión de sus padres.</li>
+                                <li><strong>Obtención de Material Erótico:</strong> El delincuente induce al menor a filmarse o fotografiarse en situaciones íntimas o pornográficas.</li>
+                                <li><strong>Fase de Encuentro Sexual:</strong> El agresor coacciona al niño para pactar una cita en el plano físico con fines de abuso.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. SEXTING -->
+                <article class="cybercrime-card" id="sexting">
+                    <div class="image-container">
+                        <img src="3.jpg" alt="Riesgos del Sexting">
+                    </div>
+                    <div class="content-container">
+                        <h3>3. Sexting</h3>
+                        <p>Formado originalmente por los términos en inglés <em>"sex"</em> y <em>"texting"</em>. En sus inicios representaba la práctica de enviar exclusivamente textos subidos de tono. Hoy, debido a los smartphones, ha evolucionado de manera masiva al intercambio voluntario de material fotográfico o audiovisual con contenido erótico o íntimo.</p>
+                        
+                        <div class="types-box">
+                            <h4>Tipos de Derivaciones Delictivas:</h4>
+                            <ul>
+                                <li><strong>Sexting Consensuado:</strong> Intercambio privado entre personas, que aun siendo voluntario, expone los archivos a hackeos o pérdidas de control.</li>
+                                <li><strong>Sextorsión (Extorsión derivada):</strong> Cuando una de las partes (o un tercero que robó el teléfono) utiliza esas imágenes privadas para realizar chantajes económicos o exigir nuevos favores sexuales a cambio de no publicar el material en las redes de la víctima.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. ROBO DE INFORMACIÓN -->
+                <article class="cybercrime-card" id="robo-info">
+                    <div class="image-container">
+                        <img src="4.jpg" alt="Sustracción de datos privados">
+                    </div>
+                    <div class="content-container">
+                        <h3>4. Robo de Información</h3>
+                        <p>Los datos constituyen el activo más valioso de la economía digital. Si un internauta adulto o menor no implementa cortafuegos o medidas preventivas, estos flujos informáticos confidenciales pueden ser interceptados mediante ataques cibernéticos organizados.</p>
+                        
+                        <div class="types-box">
+                            <h4>Principales Tipos de Robo de Datos:</h4>
+                            <ul>
+                                <li><strong>Robo de Datos de Pago (Tarjetas):</strong> Captura de números de tarjetas de crédito/débito para clonación o compras fraudulentas.</li>
+                                <li><strong>Robo de Identidad Legal:</strong> Sustracción de identificaciones oficiales para tramitar créditos bancarios ilegales.</li>
+                                <li><strong>Robo de Credenciales de Acceso:</strong> Exfiltración de claves de correos y cuentas personales para bloquear y secuestrar la huella digital del usuario.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. PORNOGRAFÍA INFANTIL -->
+                <article class="cybercrime-card" id="pornografia-infantil">
+                    <div class="image-container">
+                        <img src="5.jpg" alt="Delito transnacional grave">
+                    </div>
+                    <div class="content-container">
+                        <h3>5. Pornografía Infantil</h3>
+                        <p>Consiste en la creación, posesión, visualización o distribución de material audiovisual que represente explícitamente el abuso y la explotación sexual de personas menores de edad. Este acto es perseguido de forma enérgica globalmente y constituye un crimen internacional de lesa humanidad procesado con penas severas de prisión.</p>
+                        
+                        <div class="types-box">
+                            <h4>Gravedad Integral:</h4>
+                            <ul>
+                                <li><strong>Destrucción de Derechos:</strong> Los derechos fundamentales del menor son completamente anulados para fines lucrativos de mafias organizadas.</li>
+                                <li><strong>Exposición Perpetua:</strong> La indexación de estas imágenes en servidores clandestinos expone y revictimiza de forma vitalicia la identidad digital del afectado.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. SPAM (Y SU DERIVACIÓN AL PHISHING) -->
+                <article class="cybercrime-card" id="spam">
+                    <div class="image-container">
+                        <img src="6.jpg" alt="Engaños por correo basura">
+                    </div>
+                    <div class="content-container">
+                        <h3>6. Spam (Correo Basura / Phishing)</h3>
+                        <p>El spam describe el envío masivo de comunicaciones digitales que el destinatario jamás solicitó. Aunque tradicionalmente era mera publicidad molesta, el spam actual funciona predominantemente como el caballo de Troya para ejecutar sofisticadas estafas virtuales.</p>
+                        
+                        <div class="types-box">
+                            <h4>Tipos de Variantes Maliciosas en Spam:</h4>
+                            <ul>
+                                <li><strong>Phishing Bancario:</strong> Correos falsos idénticos a los de un banco que exigen cambiar contraseñas mediante un enlace fraudulento.</li>
+                                <li><strong>Scams de Premios Falsos:</strong> Mensajes que aseguran que el usuario ganó un sorteo, solicitándole un pago previo o el ingreso de datos bancarios para cobrarlo.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. MALWARE -->
+                <article class="cybercrime-card" id="malware">
+                    <div class="image-container">
+                        <img src="7.jpg" alt="Infección por Malware">
+                    </div>
+                    <div class="content-container">
+                        <h3>7. Malware (Software Malicioso)</h3>
+                        <p>Es un término global que unifica a todo programa informático desarrollado específicamente para infiltrarse en computadoras, servidores o teléfonos inteligentes con la finalidad latente de generar daños, secuestros de información o robo de capitales sin que el dueño se percate.</p>
+                        
+                        <div class="types-box">
+                            <h4>Tipos Clave de Malware mencionados:</h4>
+                            <ul>
+                                <li><strong>Virus y Troyanos tradicionales:</strong> Programas ocultos en descargas o páginas de juegos piratas que abren una puerta trasera para espiar.</li>
+                                <li><strong>Spyware (Programas espía):</strong> Software oculto que registra lo que el usuario escribe (Keyloggers) para capturar claves.</li>
+                                <li><strong>Ransomware (Secuestradores):</strong> Encriptan todos los archivos del equipo informático y exigen un rescate en criptomonedas para liberarlos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. ZOOMBOMBING -->
+                <article class="cybercrime-card" id="zoombombing">
+                    <div class="image-container">
+                        <img src="8.jpg" alt="Intrusiones en videoconferencias">
+                    </div>
+                    <div class="content-container">
+                        <h3>8. Zoombombing</h3>
+                        <p>Surgido con ímpetu debido a la acelerada adopción de las videollamadas con fines educativos, médicos o laborales. El ataque consiste en el ingreso abrupto y clandestino de ciberintrusos a salas virtuales de plataformas como Zoom, Meet o Teams aprovechando enlaces de acceso públicos o carentes de contraseñas de seguridad.</p>
+                        
+                        <div class="types-box">
+                            <h4>Objetivos de los Intrusos:</h4>
+                            <ul>
+                                <li><strong>Sabotaje Psicológico:</strong> Transmisión inesperada de videos altamente violentos o pornográficos interrumpiendo a niños o profesionales.</li>
+                                <li><strong>Exfiltración de Identidades:</strong> Captura de las pantallas de los participantes, obtención de nombres completos e información corporativa sensible ventilada en la llamada.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: PREVENCIÓN GENERAL -->
+        <section id="prevencion">
+            <h2 class="section-title">3. Decálogo de Prevención y Buenas Prácticas</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">La mayor defensa cibernética es la educación activa. Implementar estas rutinas reduce en más de un 90% las posibilidades de ser víctima de ataques informáticos:</p>
+            
+            <div class="prevention-grid">
+                <div class="prevention-card">
+                    <h3>Para el Cuidado de Menores</h3>
+                    <ol>
+                        <li><strong>Supervisión activa:</strong> Ubicar las computadoras familiares en salas comunes, evitando el aislamiento completo de los menores.</li>
+                        <li><strong>Configuración de Control Parental:</strong> Restringir mediante software las búsquedas explícitas y la descarga automática de aplicaciones.</li>
+                        <li><strong>Diálogo abierto sobre Grooming:</strong> Educar a los menores sobre la premisa de que "un amigo de internet que no conocen en persona es, legalmente, un desconocido".</li>
+                        <li><strong>Privacidad estricta:</strong> Prohibir la publicación de datos que identifiquen sus colegios, uniformes u horarios en tiempo real.</li>
+                    </ol>
+                </div>
+
+                <div class="prevention-card" style="border-top-color: var(--secondary-accent);">
+                    <h3>Seguridad Técnica General</h3>
+                    <ol>
+                        <li><strong>Contraseñas Robustas:</strong> Evitar usar fechas de cumpleaños. Utilizar combinaciones de letras, números y símbolos (ej: <code>$Tr4b4j0_2026!</code>).</li>
+                        <li><strong>Doble Factor de Autenticación (2FA):</strong> Activar siempre la verificación por SMS o Apps de autenticación en todas las raíces sociales y correos electrónicos.</li>
+                        <li><strong>Desconfianza del Enlace:</strong> No hacer clic en hipervínculos recibidos por SMS o correos sospechosos, aunque parezcan de empresas de paquetería o bancos.</li>
+                        <li><strong>Actualizaciones Críticas:</strong> Mantener el sistema operativo, los navegadores y el antivirus siempre en su versión más reciente.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: PROTOCOLO DE DENUNCIA -->
+        <section id="denuncia">
+            <h2 class="section-title">4. Guía de Respuesta Rápida ante Incidentes</h2>
+            
+            <div class="action-box">
+                <h3>¿Qué hacer si detectas que eres víctima?</h3>
+                <p>Mantener la calma es vital para recolectar la evidencia digital de forma válida ante la ley. Sigue estrictamente este protocolo:</p>
+                
+                <div class="action-steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <h4>No Borres Nada</h4>
+                        <p style="font-size: 0.9rem; margin-top:8px; color: var(--text-muted);">Conserva capturas de pantalla, registros de llamadas, correos electrónicos completos y URL de los perfiles de los agresores.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <h4>Rompe el Contacto</h4>
+                        <p style="font-size: 0.9rem; margin-top:8px; color: var(--text-muted);">Bloquea al agresor de inmediato. Si es un caso de extorsión o sexting, nunca cedas a presiones económicas ni envíes más material.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <h4>Denuncia Oficial</h4>
+                        <p style="font-size: 0.9rem; margin-top:8px; color: var(--text-muted);">Acude ante las autoridades competentes para iniciar la investigación criminal usando las líneas oficiales de tu localidad.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APARTADO DE DENUNCIA ESPECÍFICO PARA MÉXICO -->
+            <div class="mexico-channels-box">
+                <h3>¿Dónde denunciar ciberdelitos en México?</h3>
+                <p>Si una persona es víctima de un ciberdelito, puede solicitar ayuda inmediata y asesoría especializada a las autoridades correspondientes. Utiliza cualquiera de los canales oficiales habilitados para levantar una denuncia formal:</p>
+                
+                <div class="channels-grid">
+                    <!-- Canal 1: Teléfono Edomex -->
+                    <div class="channel-card">
+                        <div>
+                            <h4>Policía Cibernética del Estado de México</h4>
+                            <p>Atención directa para incidentes ocurridos dentro de la jurisdicción del Estado de México.</p>
+                        </div>
+                        <a href="tel:7222758333" class="btn-contact">Llamar al 722 275 8333</a>
+                    </div>
+
+                    <!-- Canal 2: Teléfono Federal -->
+                    <div class="channel-card">
+                        <div>
+                            <h4>Centro Nacional de Respuesta Ciudadana</h4>
+                            <p>Línea unificada federal de atención oportuna para delitos informáticos en todo el territorio de la República.</p>
+                        </div>
+                        <a href="tel:088" class="btn-contact">Llamar al 088 (Federal)</a>
+                    </div>
+
+                    <!-- Canal 3: Correo Electrónico -->
+                    <div class="channel-card">
+                        <div>
+                            <h4>Correo Electrónico Oficial</h4>
+                            <p>Envía reportes, capturas de pantalla o evidencias digitales en formato adjunto para su análisis técnico.</p>
+                        </div>
+                        <a href="mailto:cibernetica.edomex@ssedomex.gob.mx" class="btn-contact green">Enviar Correo</a>
+                    </div>
+
+                    <!-- Canal 4: Sitio Web -->
+                    <div class="channel-card">
+                        <div>
+                            <h4>Portal Web de Ciberseguridad</h4>
+                            <p>Sitio institucional del Gobierno del Estado de México para trámites, guías y denuncias digitales.</p>
+                        </div>
+                        <a href="https://ciberseguridad.edomex.gob.mx/" target="_blank" class="btn-contact">Visitar Ciberseguridad Edoméx</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Portal Académico de Seguridad Informática y Concientización Ciudadana.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; color:#57606a;">Este material incluye los tópicos analizados por Tecnología Educativa en su guía de riesgos cibernéticos e información de contacto oficial del Gobierno de México.</p>
+    </footer>
+
+</body>
+</html>
